@@ -1,0 +1,5 @@
+model_name,mae,rmse,mape,r2_score
+Random Forest,12353.03,14828.85,0.2458,0.67
+Gradient Boosting,13332.94,16147.95,0.273,0.609
+Ridge Regression,13906.98,16924.49,0.3234,0.57
+Seasonal Lag-12,15444.18,18932.1,0.2486,0.462

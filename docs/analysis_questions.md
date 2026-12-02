@@ -2,7 +2,9 @@
 
 ## 1. Executive Summary & Purpose
 
-The objective of **Week 2** is to transition from data preparation to strategic business intelligence. By interrogating the cleaned Superstore sales dataset (9,799 transactions across 2015–2018), we formulate and answer critical questions that executive leaders, category managers, regional sales heads, and logistics planners need to optimize revenue, streamline operations, and enhance customer lifetime value.
+The objective of **Week 2** is to transition from data preparation to strategic business intelligence. By interrogating the cleaned Superstore sales dataset (9,799 verified transactions across 2015–2018), we formulate and answer critical questions that executive leaders, category managers, regional sales heads, and logistics planners need to optimize revenue, streamline operations, and enhance customer lifetime value.
+
+> **Data Scope Note:** This dataset tracks **Sales (Gross Revenue)** and operational fulfillment attributes; Cost and Profit columns are not present in the source file. Accordingly, all metrics evaluate top-line Revenue performance rather than inferring profitability.
 
 The analysis is performed using:
 - **SQL (PostgreSQL):** Scripts in `sql/3_analysis_questions.sql` targeting both the consolidated analytical view `vw_sales_full` and normalized star-schema tables (`fact_sales`, `dim_*`).
@@ -16,97 +18,78 @@ The analysis is performed using:
 ### Category 1: Executive Financial & Operational KPIs
 * **Question 1.1:** What is the overall macro performance of the Superstore across the 4-year lifecycle?
 * **Business Stakeholder:** Chief Executive Officer (CEO), Chief Financial Officer (CFO).
-* **Key Metrics:** Total Revenue, Total Distinct Orders, Total Line Items Sold, Average Order Value (AOV), Average Order-to-Ship Delivery Lag, Active Customers, Active Catalog Products.
 * **Findings:**
-  - Total Revenue: **\$2,261,255.41** across **4,922 unique orders** and 9,799 line items.
-  - Average Order Value (AOV): **\$459.42** per order basket (Average single-line item value: **\$230.76**).
-  - Average Shipping Time: **3.96 days** (Median 4 days).
-  - Active Customer Base: **793 unique enterprise/retail clients** buying across **1,861 catalog SKUs**.
+  - Total Revenue: **\$2,261,255.41** across **4,922 unique orders** and **9,799 line items**.
+  - Average Order Value (AOV): **\$459.42** per unique order (Average line item value: **\$230.76**).
+  - Sales per Customer: **\$2,851.52** across **793 active customers**.
+  - Active Catalog Size: **1,861 unique product SKUs**.
+  - Average Shipping Lead Time: **3.96 days** (Median 4 days).
 
 ---
 
 ### Category 2: Product Category & Sub-Category Performance
 * **Question 2.1:** Which product categories generate the highest total revenue, and how does item volume compare to gross dollars?
 * **Question 2.2:** What are the top and bottom performing sub-categories within each category?
-* **Business Stakeholder:** VP of Merchandising, Category Portfolio Managers.
 * **Findings:**
-  - **Technology:** Generates **\$827,455.87 (36.59% of total revenue)** with only 1,813 transactions. It carries the highest average ticket size (\$456.40), making it the most capital-efficient category.
-  - **Furniture:** Generates **\$728,658.48 (32.22% of revenue)** from 2,077 transactions.
-  - **Office Supplies:** Generates **\$705,141.06 (31.18% of revenue)** from 5,909 transactions (over 60% of total company unit volume). It is the high-velocity "traffic driver" with a lower ticket size (\$119.33).
+  - **Technology:** Generates **\$827,455.87 (36.59% of total revenue)** across 1,813 transactions with the highest average line ticket (**\$456.40**).
+  - **Furniture:** Generates **\$728,377.20 (32.21% of revenue)** from 2,077 transactions (average line ticket **\$350.69**).
+  - **Office Supplies:** Generates **\$705,422.33 (31.20% of revenue)** from 5,909 transactions (over 60% of total unit volume, average line ticket **\$119.38**).
   - **Top Sub-Categories:** **Phones** (\$327,782.45), **Chairs** (\$322,822.76), and **Storage** (\$219,343.39) collectively account for **38.5%** of all company revenue.
-  - **Underperforming Sub-Categories:** **Fasteners** (\$3,001.96), **Envelopes** (\$16,354.20), and **Labels** (\$12,347.73) generate negligible sales volume.
+  - **Underperforming Sub-Categories:** **Fasteners** (\$3,001.96), **Labels** (\$12,347.73), and **Envelopes** (\$16,354.20).
 
 ---
 
 ### Category 3: Geographic & Regional Territory Dominance
 * **Question 3.1:** How do sales and shipping speeds vary across geographic regions (West, East, Central, South)?
-* **Question 3.2:** Which states drive 50%+ of all revenue, and which states show market underperformance?
-* **Business Stakeholder:** VP of Sales, Regional Directors.
+* **Question 3.2:** Which states drive national revenue, and which 5 states require market intervention?
 * **Findings:**
-  - **West Region:** Top performer generating **\$710,219.68 (31.41%)** with an average fulfillment of 3.93 days.
-  - **East Region:** Close second generating **\$669,520.89 (29.61%)** with 3.92 days delivery.
-  - **Central Region:** Generated **\$492,646.91 (21.79%)** with 4.04 days delivery.
-  - **South Region:** Lowest volume at **\$388,867.92 (17.20%)** with 3.98 days delivery.
-  - **State Concentration:** **California** (\$446,306.46 / 19.74%) and **New York** (\$306,345.41 / 13.55%) alone generate **one-third (33.3%)** of national revenue. The top 5 states (CA, NY, TX, WA, PA) generate **52.6%** of all revenue.
-  - **Cold Spots:** Wyoming (\$1,603.14), West Virginia (\$1,209.82), North Dakota (\$919.91) represent underpenetrated markets.
+  - **West Region:** **\$710,219.68 (31.41%)** — top performing region.
+  - **East Region:** **\$669,237.35 (29.60%)**.
+  - **Central Region:** **\$492,646.91 (21.79%)**.
+  - **South Region:** **\$389,151.46 (17.21%)** — lowest volume territory.
+  - **Top 5 States (51.9% of National Revenue):** California (**\$446,306.46 / 19.74%**), New York (**\$306,361.15 / 13.55%**), Texas (\$168,572.53 / 7.45%), Washington (\$135,206.85 / 5.98%), and Pennsylvania (\$116,276.65 / 5.14%).
+  - **Bottom 5 Underperforming States:** North Dakota (\$919.91), West Virginia (\$1,209.82), Maine (\$1,270.53), South Dakota (\$1,315.56), and Wyoming (\$1,603.14).
 
 ---
 
-### Category 4: Customer Segmentation & VIP Accounts
-* **Question 4.1:** How do sales distribute among Consumer, Corporate, and Home Office segments?
-* **Question 4.2:** Who are the top 10 VIP accounts, and what is the rate of repeat business?
-* **Business Stakeholder:** Chief Marketing Officer (CMO), Head of B2B Relationships.
-* **Findings:**
-  - **Consumer Segment:** Drives **50.6%** of revenue (\$1,144,733.91) across 409 customers.
-  - **Corporate Segment:** Contributes **30.7%** (\$694,008.01) across 236 customers with higher basket stability.
-  - **Home Office:** Contributes **18.7%** (\$422,513.48) across 148 accounts.
-  - **Repeat Purchasing:** **98.2%** of customers placed multiple orders over the 4-year period. Customers placing 6+ orders generate **88.4%** of company revenue, indicating exceptional account stickiness.
-  - **Top VIP Customer:** Sean Miller (\$25,043.05 across 15 orders), followed by Tamara Chand (\$19,052.22 across 12 orders).
+### Category 4: Customer Segmentation & RFM Loyalty Analysis
+* **Question 4.1:** How do sales distribute across Consumer, Corporate, and Home Office segments?
+* **Question 4.2:** How do customers segment under **RFM (Recency, Frequency, Monetary)** scoring, and where is churn risk concentrated?
+* **Findings (`data/processed/customer_rfm.csv`):**
+  - **Champions (102 customers / 12.9%):** Generate **\$540,221.91 (23.9% of revenue)** — avg recency **26 days**, avg **9.3 orders**.
+  - **At Risk (99 customers / 12.5%):** Represent **\$443,964.28 (19.6% of historical revenue)** with high historical frequency (avg **7.6 orders**) but dormant for an average of **229 days** — highest-priority win-back target.
+  - **Loyal Customers (138 / 17.4%):** **\$375,272.64** (avg 53 days recency, 8.3 orders).
+  - **Need Attention (170 / 21.4%):** **\$334,572.94** (avg 101 days recency, 4.9 orders).
+  - **Potential Loyalists (109 / 13.7%):** **\$293,726.39** (avg 27 days recency, 5.5 orders).
+  - **Hibernating (175 / 22.1%):** **\$273,497.27** (avg 376 days recency, 3.7 orders).
 
 ---
 
 ### Category 5: Logistics & Fulfillment Performance
-* **Question 5.1:** How are order volumes split among delivery tiers, and are shipping SLA commitments met?
-* **Business Stakeholder:** VP of Supply Chain & Fulfillment.
+* **Question 5.1:** How are orders split across shipping modes, and is First Class significantly faster than Standard Class?
 * **Findings:**
-  - **Standard Class:** Dominates with **59.7% of volume** (5,859 shipments); average transit: **5.01 days** (min 3, max 7).
-  - **Second Class:** **19.4% of volume** (1,902 shipments); average transit: **3.24 days** (min 1, max 5).
-  - **First Class:** **15.4% of volume** (1,501 shipments); average transit: **2.18 days** (min 1, max 4).
-  - **Same Day:** **5.5% of volume** (537 shipments); average transit: **0.04 days** (96% delivered day 0, 4% delivered day 1).
-  - **Bottlenecks:** Over 38% of Standard Class shipments experience 6 to 7 day delivery times.
+  - **Standard Class:** 5,858 lines (**59.78% share**, 2,945 orders) — avg delivery **5.01 days**.
+  - **Second Class:** 1,902 lines (**19.41% share**, 944 orders) — avg delivery **3.25 days**.
+  - **First Class:** 1,501 lines (**15.32% share**, 772 orders) — avg delivery **2.18 days** (**2.3× faster** than Standard Class).
+  - **Same Day:** 538 lines (**5.49% share**, 261 orders) — avg delivery **0.04 days**.
 
 ---
 
-### Category 6: Temporal Trends, Seasonality & Growth
-* **Question 6.1:** Has the Superstore achieved sustained Year-over-Year (YoY) revenue growth?
-* **Question 6.2:** Which quarters and months experience the sharpest seasonal demand spikes?
-* **Business Stakeholder:** Financial Planning & Analysis (FP&A), Inventory Planning.
+### Category 6: Temporal Trends, YoY Growth & Seasonality
 * **Findings:**
-  - **Annual Revenue Trajectory:**
-    - 2015: \$479,856.21
-    - 2016: \$459,436.01 (-4.26% dip)
-    - 2017: \$600,192.55 (+30.64% surge)
-    - 2018: \$721,770.64 (+20.26% expansion)
-  - Overall 4-year compound expansion represents **+50.4% revenue growth** from 2015 to 2018.
-  - **Quarterly Seasonality:** **Q4 consistently accounts for 33.8% of annual sales**, whereas Q1 represents only 17.5%.
-  - **Peak Months:** **November** (\$350,641 cumulative) and **December** (\$323,799 cumulative) represent the annual peak driven by holiday procurement and enterprise budget flush.
+  - **2015:** \$479,574.84
+  - **2016:** \$459,436.01 (**-4.20%** YoY dip)
+  - **2017:** \$600,192.55 (**+30.64%** YoY surge)
+  - **2018:** \$722,052.02 (**+20.30%** YoY growth)
+  - Overall 4-year compound expansion: **+50.56%** from 2015 to 2018.
+  - **Q4 Seasonality:** Q4 (Oct–Dec) drives **38.52% (\$871,138.18)** of total 2015–2018 sales, peaking in **November** and **December**.
+  - **Repeat Customers:** **98.36%** of accounts (780/793) place 2+ orders (99.77% of revenue), and **56.62%** (449/793) place **6+ orders**, driving **71.64% (\$1.62M)** of total revenue.
 
 ---
 
-### Category 7: Revenue Concentration & Outlier Analysis (Pareto Principle)
-* **Question 7.1:** Does the Pareto 80/20 rule hold true for the product catalog?
-* **Question 7.2:** How much revenue is driven by high-value outlier transactions?
-* **Business Stakeholder:** Commercial Operations & Risk Management.
+### Category 7: Revenue Concentration & Outlier Analysis (IQR Rule)
+* **Exact IQR Detection Threshold (`Q3 + 1.5 × IQR`):** `Q1 = $17.25`, `Q3 = $210.57`, `IQR = $193.32` → **Threshold = \$500.56** (Max Standard = \$500.24; Min Outlier = \$501.81).
 * **Findings:**
-  - **Product Pareto:** The top **22.4% of catalog SKUs** generate **79.9% of total cumulative sales**, confirming a classic 80/20 distribution.
-  - **Outlier Impact:** While outliers (`is_sales_outlier = true`, sales > \$499.00) represent only **11.8% of transaction lines** (1,154 lines), they contribute **53.2% (\$1,203,721.40) of all company revenue**.
-
----
-
-## 3. Actionable Strategic Recommendations
-
-1. **Protect Technology and Core Sub-Categories:** Prioritize supplier contracts and safety stock for Phones, Chairs, and Storage to prevent stockouts during peak Q4.
-2. **Rationalize Low-Performing SKUs:** Bundle low-velocity office supplies (Fasteners, Envelopes) into multi-packs or cross-sell bundles rather than standalone listings.
-3. **Regional Fleet Hubs in California and New York:** Establish dedicated regional fulfillment hubs in CA and NY to decrease delivery lag on the top 33% of national volume.
-4. **VIP Retention Program:** Establish dedicated account representatives for the top 50 corporate and consumer VIP accounts to secure contract renewals.
-5. **Q4 Inventory Ramp-Up:** Build working capital and inventory buffers starting in August/September to capture the anticipated 45%+ surge during Q4.
+  - **High-Value Outliers (`> $500.56`):** **1,145 transactions (11.68% of lines)** generate **\$1,454,775.41 (64.33% of total revenue)** with an average transaction value of **\$1,270.55**.
+  - **Standard Transactions (`<= $500.56`):** **8,654 transactions (88.32% of lines)** generate **\$806,480.00 (35.67% of total revenue)** with an average transaction value of **\$93.19**.
+  - **Product Pareto:** The top **22.14% of product SKUs** (412 of 1,861 `product_id`s) generate **80.02% of cumulative revenue**.
