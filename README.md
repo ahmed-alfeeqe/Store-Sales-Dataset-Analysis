@@ -161,7 +161,7 @@ All KPIs below are audited directly from `data/processed/superstore_clean.csv` (
 
 ## Project Files & Final Submission Links
 
-- **Final Deliverable Package (Google Drive):** [Download Final Submission Package](https://drive.google.com/file/d/1zGK3xrbkz65p5EgB-upIdgg4Erhzbtee/view?usp=sharing)
+- **Final Deliverable Package (Google Drive):** [Open Final Submission Folder](https://drive.google.com/drive/folders/17CWDv6sXo1hTG2CcNfjltw_vzHA3eX0o?usp=drive_link)
 - **Interactive Tableau Packaged Workbook:** [`tableau/Store_Sales_Executive_Dashboard.twbx`](tableau/Store_Sales_Executive_Dashboard.twbx) *(opens directly in Tableau Public 2026.2+ with 5 embedded `.hyper` extracts)*
 - **DEPI Project Infographic (PDF):** [`reports/Store_Sales_Infographic_DEPI.pdf`](reports/Store_Sales_Infographic_DEPI.pdf)
 - **Documentation Suite:**
