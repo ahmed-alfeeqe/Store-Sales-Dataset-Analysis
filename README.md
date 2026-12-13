@@ -15,7 +15,7 @@ Retail organizations generate thousands of daily transactions across products, r
 - **Data Engineering & Modeling:** Clean and validate 9,800 raw retail records down to 9,799 verified transactions, detect revenue outliers statistically via the IQR rule (`> $500.56`), and load the data into a PostgreSQL **Star Schema** (`fact_sales` + 5 dimensions + analytical reporting view `vw_sales_full`).
 - **Strategic Business Analytics:** Answer high-impact executive, merchandising, regional, customer retention, and logistics SLA questions using PostgreSQL SQL and Python visual EDA.
 - **Customer Value & Retention (RFM):** Segment all 793 customers into 6 actionable RFM tiers (`Champions`, `Loyal Customers`, `Potential Loyalists`, `Need Attention`, `At Risk`, `Hibernating`) as of the **Dec 31, 2018** snapshot.
-- **Predictive Demand Forecasting:** Engineer time-series lag, rolling, and cyclical seasonality features to benchmark 4 ML/baseline models on a held-out 2018 test set and produce a **fully reconciled 2019 monthly & category-level sales forecast** (`$0.00` discrepancy).
+- **Predictive Demand Forecasting:** Engineer time-series lag, rolling, and cyclical seasonality features to benchmark 4 ML/baseline models on a held-out 2018 test set and produce a **proportionally reconciled 2019 monthly & category-level sales forecast**.
 - **Executive Decision Dashboard:** Deliver a packaged, self-contained **Tableau Executive Dashboard** (`.twbx` with 5 embedded native `.hyper` extracts) enabling executives to monitor dynamic YoY KPIs, cross-filter across dimensions, and plan 2019 inventory budgets.
 
 ---
@@ -61,7 +61,7 @@ Retail organizations generate thousands of daily transactions across products, r
 |---|---|---|---|
 | **Week 1** | Data Model, Cleaning & Preprocessing | Completed | Cleaned dataset (`9,799` rows), PostgreSQL Star Schema, ERD, Figures `01–04` |
 | **Week 2** | Analysis Questions Phase (SQL & EDA) | Completed | Analytical SQL suite, EDA notebook, Pareto & seasonality report, Figures `05–12` |
-| **Week 3** | Forecasting Questions Phase (ML) | Completed | Holdout 2018 benchmark, reconciled 2019 forecasts (`$0.00` gap), Figures `13–17` |
+| **Week 3** | Forecasting Questions Phase (ML) | Completed | Holdout 2018 benchmark, reconciled 2019 forecasts, Figures `13–17` |
 | **Week 4** | Tableau Executive Dashboard & Final Delivery | Completed | Packaged `.twbx` (5 `.hyper` extracts), Dashboard Guide, DEPI Infographic |
 
 ---
@@ -95,7 +95,7 @@ All KPIs below are audited directly from `data/processed/superstore_clean.csv` (
 1. **Data Cleaning & Validation:** Removed invalid/duplicate anomalies (`9,800 → 9,799` rows), standardized dates, engineered `ship_days`, `order_year`, `order_quarter`, `order_month`, `year_month`, and flagged IQR outliers (`Q3 + 1.5 × IQR = $500.56`).
 2. **Dimensional Modeling (PostgreSQL):** Built `fact_sales` linked to `dim_customer`, `dim_product`, `dim_location`, `dim_ship_mode`, and `dim_date`, exposed via `vw_sales_full`.
 3. **Exploratory & Customer Analytics:** Computed YoY growth, category/sub-category concentration, Pareto 80/20 curve, shipping SLA benchmarks, and 6-tier **RFM Customer Segmentation** (Snapshot Date: `Dec 31, 2018`).
-4. **Time-Series Machine Learning:** Created 11 engineered features (`trend`, `month`, `quarter`, `sin_month`, `cos_month`, `lag_1`, `lag_2`, `lag_3`, `lag_12`, `rolling_mean_3`, `rolling_std_3`), evaluated on strict out-of-sample 2018 holdout, and generated proportionally reconciled 2019 forecasts (`$0.00` gap between overall and category sums).
+4. **Time-Series Machine Learning:** Created 11 engineered features (`trend`, `month`, `quarter`, `sin_month`, `cos_month`, `lag_1`, `lag_2`, `lag_3`, `lag_12`, `rolling_mean_3`, `rolling_std_3`), evaluated on strict out-of-sample 2018 holdout, and generated proportionally reconciled 2019 overall and category forecasts.
 5. **Interactive BI Engineering:** Packaged all 5 native `.hyper` extracts into Tableau with Context Global Filters (`context='true'`), dynamic YoY calculations, dynamic revenue-linked RFM action playbooks, clickable navigation actions, and cross-filtering.
 
 ---
@@ -129,7 +129,7 @@ All KPIs below are audited directly from `data/processed/superstore_clean.csv` (
 - *$R^2$ measures the proportion of variance in monthly sales explained by the model (not classification accuracy).*
 - **Feature Importance Attribution:** `lag_12` accounts for **66.4%** of Gradient Boosting feature importance, followed by secular `trend` (**12.5%**).
 
-### Reconciled 2019 Forecast Horizon (Exact `$0.00` Discrepancy)
+### Reconciled 2019 Forecast Horizon (Overall & Category Totals Reconciled)
 
 | Category | 2018 Actual | 2019 Projected (Reconciled) | Expected YoY Growth |
 |---|---:|---:|---:|
