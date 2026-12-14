@@ -6,13 +6,13 @@
 
 ## Project Idea
 
-Retail organizations generate thousands of daily transactions across products, regions, customer segments, and fulfillment channels, yet raw transactional tables rarely translate into immediate executive decisions. **Store Sales Dataset Analysis** transforms four years of US Superstore transactional records (2015–2018; 9,799 verified rows) into a complete end-to-end **Business Intelligence & Predictive Analytics** solution—combining a normalized PostgreSQL Star Schema, SQL & Python Exploratory Data Analysis, RFM Customer Segmentation, Machine Learning 2019 Demand Forecasting, and an interactive 3-page Tableau Executive Dashboard.
+Retail organizations generate thousands of daily transactions across products, regions, customer segments, and fulfillment channels, yet raw transactional tables rarely translate into immediate executive decisions. **Store Sales Dataset Analysis** transforms four years of US Superstore transactional records (2015–2018; 9,799 cleaned rows) into a complete end-to-end **Business Intelligence & Predictive Analytics** solution—combining a normalized PostgreSQL Star Schema, SQL & Python Exploratory Data Analysis, RFM Customer Segmentation, Machine Learning 2019 Demand Forecasting, and an interactive 3-page Tableau Executive Dashboard.
 
 ---
 
 ## Project Overview & Objectives
 
-- **Data Engineering & Modeling:** Clean and validate 9,800 raw retail records down to 9,799 verified transactions, detect revenue outliers statistically via the IQR rule (`> $500.56`), and load the data into a PostgreSQL **Star Schema** (`fact_sales` + 5 dimensions + analytical reporting view `vw_sales_full`).
+- **Data Engineering & Modeling:** Clean and validate 9,800 raw retail records down to 9,799 cleaned transactions, detect revenue outliers statistically via the IQR rule (`> $500.56`), and load the data into a PostgreSQL **Star Schema** (`fact_sales` + 5 dimensions + analytical reporting view `vw_sales_full`).
 - **Strategic Business Analytics:** Answer high-impact executive, merchandising, regional, customer retention, and logistics SLA questions using PostgreSQL SQL and Python visual EDA.
 - **Customer Value & Retention (RFM):** Segment all 793 customers into 6 actionable RFM tiers (`Champions`, `Loyal Customers`, `Potential Loyalists`, `Need Attention`, `At Risk`, `Hibernating`) as of the **Dec 31, 2018** snapshot.
 - **Predictive Demand Forecasting:** Engineer time-series lag, rolling, and cyclical seasonality features to benchmark 4 ML/baseline models on a held-out 2018 test set and produce a **proportionally reconciled 2019 monthly & category-level sales forecast**.
@@ -51,7 +51,7 @@ Retail organizations generate thousands of daily transactions across products, r
 | **Rowan Osama** | **Week 1** | Data Cleaning & Preprocessing, IQR Outlier Detection, PostgreSQL Star Schema Design & Data Loading (`1_data_preprocessing.ipynb`, `1_schema.sql`, `2_load_data.sql`, `docs/data_model.md`, ERD, `reports/cleaning_log.csv`, Figures `01–04`). |
 | **Martin Ehab** | **Week 2** | Exploratory Data Analysis (EDA), Analytical SQL Queries, Business KPIs, Product Pareto 80/20 Analysis, Regional & Shipping SLA Insights (`2_exploratory_data_analysis.ipynb`, `3_analysis_questions.sql`, `docs/analysis_questions.md`, Figures `05–12`). |
 | **Ahmed Mohamed** | **Week 3** | Time-Series Decomposition, Feature Engineering (`lag_12`, rolling & cyclical features), ML Model Benchmarking (RF, GB, Ridge, Lag-12), and Reconciled 2019 Overall & Category Forecasting (`3_sales_forecasting.ipynb`, `docs/forecasting_questions.md`, Figures `13–17`, forecast & metrics CSVs). |
-| **Mostafa Hamdy & Marwan Khaled** | **Week 4** | Interactive Tableau Executive Dashboard Development (3 Dashboards + Consolidated Dynamic KPI Sheet, RFM Segmentation, Dual-Axis Confidence Band, Model Benchmark & Cross-Filtering), Dashboard Guide & DEPI Infographic (`tableau/Store_Sales_Executive_Dashboard.twbx`, `docs/tableau_dashboard_guide.md`, `reports/Store_Sales_Infographic_DEPI.pdf`). |
+| **Mostafa Hamdy & Marwan Khaled** | **Week 4** | Interactive Tableau Executive Dashboard Development (3 Dashboards + Consolidated Dynamic KPI Sheet, RFM Segmentation, Dual-Axis Projected Scenario Range, Model Benchmark & Cross-Filtering), Dashboard Guide & DEPI Infographic (`tableau/Store_Sales_Executive_Dashboard.twbx`, `docs/tableau_dashboard_guide.md`, `reports/Store_Sales_Infographic_DEPI.pdf`). |
 
 ---
 
@@ -70,19 +70,19 @@ Retail organizations generate thousands of daily transactions across products, r
 
 All KPIs below are audited directly from `data/processed/superstore_clean.csv` (2015–2018) and synchronized 100% across SQL, Notebooks, CSVs, and Tableau:
 
-| KPI | Verified Value | Business Context |
+| KPI | Value | Business Context |
 |---|---|---|
-| **Total Revenue** | **\$2,261,255.41** | Gross sales across 9,799 verified transactions (2015–2018) |
+| **Total Revenue** | **\$2,261,255.41** | Gross sales across 9,799 cleaned transactions (2015–2018) |
 | **Total Unique Orders** | **4,922** | Distinct customer orders processed |
 | **Average Order Value (AOV)** | **\$459.42** | Gross revenue per unique order |
 | **Total Active Customers** | **793** | Unique accounts (`98.4%` repeat with 2+ orders) |
 | **Total Active Products (SKUs)** | **1,861** | Distinct `product_id` SKUs (`22.1%` drive `80.0%` of revenue) |
 | **Sales per Customer** | **\$2,851.52** | Average 4-year customer lifetime revenue |
-| **Average Delivery Time** | **3.96 Days** | First Class (`2.18d`) is **2.3× faster** than Standard Class (`5.01d`) |
+| **Average Order-to-Ship Time** | **3.96 Days** | Order-to-ship lag; First Class (`2.18d`) ships **2.3× faster** than Standard Class (`5.01d`) |
 | **YoY Sales Growth (2018 vs. 2017)** | **+20.30%** | 4-year expansion of **+50.56%** from 2015 (`$479.6K`) to 2018 (`$722.1K`) |
 | **Top Revenue Category** | **Technology (\$827.5K / 36.6%)** | Followed by Furniture (`$728.4K` / `32.2%`) and Office Supplies (`$705.4K` / `31.2%`) |
 | **Top Revenue Region** | **West (\$710.2K / 31.4%)** | Followed by East (`29.6%`), Central (`21.8%`), and South (`17.2%`) |
-| **Q4 Seasonality Share** | **38.52% (\$871.1K)** | October–December accounts for over one-third of annual sales |
+| **Q4 Seasonality Share** | **38.52% (\$871.1K)** | October–December accounts for 38.52% (over one-third) of cumulative 2015–2018 sales |
 | **High-Value Outliers (`IQR > $500.56`)** | **1,145 lines (11.7%) → 64.3% Rev** | `\$1,454,775.41` revenue (`$1,270.55` avg ticket vs. `$93.19` standard) |
 | **Reconciled 2019 Forecasted Sales** | **\$876,282.54 (+21.36% YoY)** | Peak in November 2019 (`$112.2K`); `±12%` projected range (`$771K–$981K`) |
 
@@ -111,13 +111,13 @@ All KPIs below are audited directly from `data/processed/superstore_clean.csv` (
   - **Champions (102 | 12.9%):** `$540.2K` → *Reward & Retain (VIP Perks & Early Access)*.
   - **At Risk (99 | 12.5%):** `$444.0K` → *Urgent Re-Engagement Campaign*.
   - **Hibernating (175 | 22.1%):** `$273.5K` → *Automated Win-Back Campaign*.
-- **Fulfillment SLA:** Standard Class carries **59.8%** of shipments at `5.01` avg days, whereas First Class delivers in `2.18` days (**2.3× faster**).
+- **Fulfillment SLA:** Standard Class carries **59.8%** of shipments at `5.01` avg days, whereas First Class ships in `2.18` days (**2.3× faster**).
 
 ---
 
 ## Machine Learning & Forecasting
 
-### Verified 2018 Holdout Model Comparison (Train: 2015–2017 | Test: 2018)
+### 2018 Holdout Model Comparison (Train: 2015–2017 | Test: 2018)
 
 | Model | $R^2$ Score *(Variance Explained)* | MAE ($) | RMSE ($) | MAPE (%) |
 |---|---:|---:|---:|---:|
@@ -159,9 +159,9 @@ All KPIs below are audited directly from `data/processed/superstore_clean.csv` (
 
 ---
 
-## Project Files & Final Submission Links
+## Project Files & Deliverables
 
-- **Final Deliverable Package (Google Drive):** [Open Final Submission Folder](https://drive.google.com/drive/folders/17CWDv6sXo1hTG2CcNfjltw_vzHA3eX0o?usp=drive_link)
+- **Project Slides (PDF):** [`reports/Store_Sales_LinkedIn_Carousel.pdf`](reports/Store_Sales_LinkedIn_Carousel.pdf)
 - **Interactive Tableau Packaged Workbook:** [`tableau/Store_Sales_Executive_Dashboard.twbx`](tableau/Store_Sales_Executive_Dashboard.twbx) *(opens directly in Tableau Public 2026.2+ with 5 embedded `.hyper` extracts)*
 - **DEPI Project Infographic (PDF):** [`reports/Store_Sales_Infographic_DEPI.pdf`](reports/Store_Sales_Infographic_DEPI.pdf)
 - **Documentation Suite:**
